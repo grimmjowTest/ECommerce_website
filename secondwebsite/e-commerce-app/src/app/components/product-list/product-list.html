@@ -1,0 +1,46 @@
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">Shop in style</h1>
+            <p class="lead fw-normal text-white-50 mb-0">With this shop hompeage template</p>
+            <div class="d-flex justify-content-center mt-3">
+                <div class="input-group w-50">
+                    <input #searchInput type="text" (keyup.enter)="search(searchInput.value)" class="form-control" placeholder="Search for products..." aria-label="Search"/>
+                    <button class="btn btn-primary" type="button" (click)="search(searchInput.value)">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<section class="py-5">
+    <div class="container mt-5">
+        <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
+            <div class="col mb-5" *ngFor="let product of products">
+                <div class="card h-100">
+                    <img class="card-img-top" src="{{imagesBasePath + product.imageName}}" alt="..." />
+                    <div class="card-body p-4">
+                        <div class="text-center">
+                            <h5 class="fw-bolder">
+                                <a class="not-decorated" routerLink="/products/{{product.id}}">
+                                    {{product.name}}
+                                </a>
+                            </h5>
+                            <p>{{product.price | currency: 'EUR'}}</p>
+                        </div>
+                    </div>
+                    <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                        <div class="text-center">
+                            <a class="btn btn-outline-dark mt-auto" (click)="addToCart(product)">
+                                Add to cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+

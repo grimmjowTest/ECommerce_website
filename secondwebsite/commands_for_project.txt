@@ -1,0 +1,73 @@
+🧠 Gândește așa:
+
+Component = UI + logică locală
+
+Service = stare globală + logică de business
+
+Front-end configurations:
+1. Install NodeJS and VS Code
+2. Add NodeJS root folder to environment variables -> Path
+3. Create new folder and open with VS Code, verify that you have node --version and npm --version installed
+4. Open Powershell, type: 'Set-ExecutionPolicy RemoteSigned' then press Y to have access to ng commands in VS Code directly.
+5. Open terminal in VS Code and type: 
+npm i -g @angular/cli
+ng new app-name --no-standalone
+cd app-name
+npm i bootstrap
+npm i bootstrap-icons
+npm i tslib --save
+ng add @angular/material (for tooltips)
+
+Backend configurations: 
+1. Install Java JDK from https://www.oracle.com/java/technologies/downloads
+   Add bin folder to Environment variables -> Path
+   Create new variable JAVA_HOME and add root folder
+
+
+2. Install Apache Maven (Binary zip archive) and dezarchive it from https://maven.apache.org/download.cgi
+   Add bin folder to Environment variables -> Path
+   Create new variable MAVEN_HOME and add root folder
+
+
+3. Install MySQL Server & Workbench from https://dev.mysql.com/downloads/installer
+   Full install
+   Create root user and password
+   In Workbench, login with root and password, then type this into sql window: 
+      create database database_name;
+      use database_name;
+   Then create a separate user with all privileges
+   (If MySQL isn't working, open the service: 
+     Run: services.msc
+     Find MySQL
+     Click "Start")
+
+
+4. Open VS Code and download the following extensions: 
+   Extension Pack for Java
+   Spring Boot Extension Pack
+
+
+5. Create Spring Boot Project with the following dependencies: 
+   MySQL Driver
+   Spring Web
+   Spring Security
+   Lombok
+   Spring Data JPA
+   Rest Repositories
+
+
+6. In application.properties, put this: 
+
+spring.application.name={project_name}
+
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.datasource.url=jdbc:mysql://localhost:{port}/{database_name}?useSSL=false&serverTimezone=UTC
+spring.datasource.username={username}
+spring.datasource.password={password}
+
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQL8Dialect
+
+spring.data.rest.base-path=/api
+
+7. For Auth0 security:
+https://github.com/darbyluv2code/fullstack-angular-and-springboot/tree/master/auth0-security

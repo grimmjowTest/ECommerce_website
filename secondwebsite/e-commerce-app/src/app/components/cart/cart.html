@@ -1,0 +1,28 @@
+<div class="d-flex align-items-center">
+    <button 
+        class="btn btn-outline-dark" 
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#cartList">
+            <i class="bi-cart-fill me-1"></i>
+            Cart
+            <span class="badge bg-dark text-white ms-1 rounded-pill">{{cartService.getTotalProducts()}}</span>
+    </button> 
+</div>
+<div id="cartList" class="collapse">
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let cartItem of cartService.cartItems()">
+                <td>{{cartItem.product.name}}</td>
+                <td>{{cartItem.quantity}}</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>Total products: {{cartService.getTotalProducts()}}</p>
+</div>

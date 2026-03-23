@@ -1,0 +1,40 @@
+import { Component, DOCUMENT, Inject, OnInit } from '@angular/core';
+import { AuthService } from '@auth0/auth0-angular';
+
+@Component({
+  selector: 'app-login-status',
+  standalone: false,
+  templateUrl: './login-status.html',
+  styleUrl: './login-status.css'
+})
+export class LoginStatus implements OnInit {
+    isAuthenticated: boolean = false;
+    profileJson: string | undefined;
+    userEmail: string | undefined;
+    storage: Storage = sessionStorage;
+
+    constructor(private auth: AuthService,
+                @Inject(DOCUMENT) private doc: Document
+    ) {}
+
+    ngOnInit(): void {
+        this.auth.isAuthenticated$.subscribe(isAuthenticated => {
+            this.isAuthenticated = isAuthenticated;
+            console.log(this.isAuthenticated);
+        });
+
+        this.auth.user$.subscribe(user => {
+            this.userEmail = user?.email;
+            this.storage.setItem('userEmail', JSON.stringify(this.userEmail));
+            console.log('User ID: ', this.userEmail);
+        });
+    }
+
+    login() {
+        this.auth.loginWithRedirect();
+    }
+
+    logout(): void {
+        this.auth.logout({ logoutParams: { returnTo: this.doc.location.origin } });
+    }
+}

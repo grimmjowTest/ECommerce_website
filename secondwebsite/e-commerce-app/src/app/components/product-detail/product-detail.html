@@ -1,0 +1,29 @@
+<section class="mb-5 mt-1 py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="row gx-4 gx-lg-5 align-items-strech">
+            <div class="col-md-6">
+                <img class="card-img-top mb-5 mb-md-0" src="{{imagesBasePath + product.imageName}}" alt="..." />
+            </div>
+            <div class="col-md-6 d-flex flex-column justify-content-between">
+                <h1 class="display-5 mt-5 fw-bolder text-md-start text-center">{{product.name}}</h1>
+                <p class="lead">{{product.description}}</p>
+                <div class="d-flex justify-content-end justify-content-md-start">
+                    <div class="fs-5 me-4">
+                        <span class="align-middle">{{product.price | currency: 'EUR'}}</span>
+                    </div>
+                    <input class="form-control text-center me-3" id="inputQuantity" type="num" value="1" style="max-width: 3rem" />
+                    <button class="btn btn-outline-dark flex-shrink-0" type="button">
+                        <i class="bi-cart-fill me-1"></i>
+                        Add to cart
+                    </button>
+                </div>
+                <div class="back-button-div hvr-sweep-to-left">
+                    <button routerLink="/products" class="btn btn-lg btn-outline-danger w-100 w-md-auto my-3 my-md-0 hvr-icon-back">
+                        <i class="bi bi-arrow-left-circle hvr-icon"></i>
+                        Back to catalog
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
